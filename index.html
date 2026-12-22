@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beauty Blog</title><style>body{margin:0;font-family:Georgia,serif;color:#2e2a33;background:#faf8f4}header{color:#fff;padding:70px 20px;text-align:center}h1{font-size:48px;margin:10px 0}.tag{font-family:Arial;letter-spacing:2px;text-transform:uppercase}main{max-width:1000px;margin:auto;padding:40px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 18px #0001}h2{font-size:32px}p{line-height:1.7;font-family:Arial}footer{text-align:center;padding:30px;background:#2e2a33;color:#fff;font-family:Arial}a{font-weight:bold}</style></head><body><header id="hero"><p class="tag" id="tag"></p><h1 id="title"></h1><p id="intro"></p></header><main><section><h2 id="shead"></h2><div class="grid" id="topics"></div></section><section id="blog"><h2>Blog</h2><div class="grid" id="posts"></div></section></main><footer id="foot"></footer><script>
+const S={
+clearantiagingblog:["Clear Anti Aging Blog","Anti-Aging - Youthful Skin - Beauty","Clear, gentle anti-aging guidance for youthful, healthy-looking skin.","#7a5a3a","anti-aging care"],
+globalflawlessblog:["Global Flawless Blog","Flawless Skin - Beauty - Glow","Global beauty guidance for flawless, radiant and healthy-looking skin.","#5a6e7a","flawless skin care"],
+bestyouthfulguide:["Best Youthful Guide","Youthful Skin - Anti-Aging - Beauty","The best youthful skin guidance: routines, treatments and glow habits.","#6e7a4a","youthful skin care"],
+realwellnessblog:["Real Wellness Blog","Wellness - Skin - Beauty","Real wellness guidance for skin, body and everyday beauty confidence.","#4a7a6e","wellness and skin care"],
+happyskincareblog:["Happy Skin Care Blog","Happy Skin - Skincare - Glow","Happy skin care tips, routines and glow guidance for every day.","#c47a3a","happy skin care"],
+brightmedspablog:["Bright Med Spa Blog","Med Spa - Bright Skin - Beauty","Bright med spa guidance: facials, treatments and radiant skin care.","#3a7a9c","med spa care"],
+clearcosmeticblog:["Clear Cosmetic Blog","Cosmetic Care - Skin - Beauty","Clear cosmetic guidance for treatments, skincare and natural beauty.","#7a4a6e","cosmetic care"],
+lovelyglowblog:["Lovely Glow Blog","Glow - Radiance - Beauty","Lovely glow guidance for radiant, luminous and healthy-looking skin.","#b3547a","glow and radiance care"],
+smartfacialguide:["Smart Facial Guide","Facials - Skincare - Med Spa","A smart facial guide: treatments, skin types and aftercare explained.","#4a6e5a","facial care"],
+happyyouthfulguide:["Happy Youthful Guide","Youthful Skin - Glow - Beauty","A happy guide to youthful skin, anti-aging habits and natural glow.","#9c7a3a","youthful skin care"],
+freshmedspaguide:["Fresh Med Spa Guide","Med Spa - Facials - Skincare","A fresh med spa guide to facials, laser and rejuvenating treatments.","#3a8a7a","med spa care"],
+elitefacialguide:["Elite Facial Guide","Elite Facials - Skincare - Glow","An elite facial guide for premium treatments and radiant skin.","#5a4a7a","elite facial care"],
+myradianceguide:["My Radiance Guide","Radiance - Glow - Beauty","My radiance guide to glowing, luminous and healthy-looking skin.","#a65a3a","radiance care"]};
+const slug=location.pathname.split('/').filter(Boolean)[0]||'';const d=S[slug]||["Beauty Blog","Beauty - Skincare - Glow","Beauty and skincare guidance.","#315c4d","skincare"];
+document.title=d[0];document.getElementById('hero').style.background='linear-gradient(135deg,'+d[3]+',#c9b8a6)';
+const T=document.getElementById('title');T.textContent=d[0];document.getElementById('tag').textContent=d[1];document.getElementById('intro').textContent=d[2];document.getElementById('shead').textContent='Guides to '+d[4];
+const topics=[["Getting Started","Understand the basics of "+d[4]+", what to expect and questions to ask before booking a treatment."],["Treatments and Routines","Facials, med spa options and daily routines that support "+d[4]+"."],["Aftercare and Safety","Sun protection, gentle skincare and recovery habits for lasting results."]];
+document.getElementById('topics').innerHTML=topics.map(x=>'<div class="card"><h3 style="color:'+d[3]+'">'+x[0]+'</h3><p>'+x[1]+'</p></div>').join('');
+const posts=[["A Beginner Guide to "+d[4],"Start here for a clear, friendly introduction."],["Daily Habits That Help","Simple routines for healthier, more radiant skin."],["Choosing a Treatment","How to match professional care to your skin and goals."]];
+document.getElementById('posts').innerHTML=posts.map(x=>'<article class="card"><h3 style="color:'+d[3]+'">'+x[0]+'</h3><p>'+x[1]+'</p><a href="#blog" style="color:'+d[3]+'">Read more</a></article>').join('');
+document.getElementById('foot').textContent='2026 '+d[0]+'. Educational content only, not medical advice.';
+</script></body></html>
